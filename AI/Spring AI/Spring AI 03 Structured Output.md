@@ -28,17 +28,17 @@
 | **JSON 스키마** (JSON Schema)        | JSON이 **어떤 모양이어야 하는지**(필드 이름, 타입, 필수 여부)를 정의한 명세                                                 |
 | **직렬화 / 역직렬화**                    | 객체 → 텍스트(JSON)로 바꾸는 것 / 텍스트(JSON) → 객체로 바꾸는 것                                                    |
 | **Jackson**                       | 자바에서 가장 많이 쓰는 JSON 직렬화/역직렬화 라이브러리                                                                |
-| **record**                        | 데이터를 담는 용도의 간단한 자바 클래스 (Java 16+). 필드, 생성자, getter, `equals`가 자동으로 생긴다.                          |
+| **record**                        | 데이터를 담는 용도의 간단한 자바 클래스 (Java 16+). 필드, 생성자, getter, `equals`가 자동으로 생깁니다.                          |
 | **enum**                          | 정해진 값 몇 개 중 하나만 가질 수 있는 타입 (`POSITIVE`, `NEGATIVE`, `NEUTRAL`)                                   |
 | **제네릭** (Generic)                 | `List<Movie>`처럼 타입을 파라미터로 받는 문법                                                                  |
-| **타입 소거** (Type Erasure)          | 자바 제네릭의 타입 정보가 **컴파일 후 사라지는 것**. 런타임에는 `List<Movie>`나 `List<String>`이나 그냥 `List`다.               |
+| **타입 소거** (Type Erasure)          | 자바 제네릭의 타입 정보가 **컴파일 후 사라지는 것**. 런타임에는 `List<Movie>`나 `List<String>`이나 그냥 `List`입니다.               |
 | **ParameterizedTypeReference**    | 익명 클래스를 이용해 제네릭 타입 정보를 런타임까지 보존하는 스프링 클래스                                                        |
-| **익명 클래스**                        | 이름 없이 그 자리에서 정의하고 바로 만드는 클래스. `new ParameterizedTypeReference<>() {}` 끝의 `{}`가 그것이다.             |
+| **익명 클래스**                        | 이름 없이 그 자리에서 정의하고 바로 만드는 클래스. `new ParameterizedTypeReference<>() {}` 끝의 `{}`가 그것입니다.             |
 | **Converter** (`OutputConverter`) | AI의 텍스트 답을 원하는 타입으로 바꿔 주는 Spring AI 클래스 (`BeanOutputConverter` 등)                                |
 | **분류** (Classification)           | 입력을 정해진 카테고리 중 하나로 나누는 작업 (감정 분석, 문의 유형 분류 등)                                                    |
-| **Advisor**                       | ChatClient 요청/응답 중간에 끼어들어 내용을 가공하는 Spring AI의 확장 지점. 형식 지시를 붙이는 것도 Advisor가 한다. (→ 09 Advisor 장) |
+| **Advisor**                       | ChatClient 요청/응답 중간에 끼어들어 내용을 가공하는 Spring AI의 확장 지점. 형식 지시를 붙이는 것도 Advisor가 합니다. (→ 09 Advisor 장) |
 | **네이티브 Structured Output**        | 형식 지시를 프롬프트 글로 쓰는 대신, **AI API 파라미터로** JSON 스키마를 넘겨 형식을 강제하는 기능                                  |
-| **Reasoning 모델**                  | 답하기 전에 "생각하는 과정"을 먼저 출력하는 모델 (qwen3 등). 이 생각 텍스트 때문에 JSON 변환이 깨질 수 있다.                           |
+| **Reasoning 모델**                  | 답하기 전에 "생각하는 과정"을 먼저 출력하는 모델 (qwen3 등). 이 생각 텍스트 때문에 JSON 변환이 깨질 수 있습니다.                           |
 | **스키마 검증** (Schema Validation)    | 받은 JSON이 스키마에 맞는지 확인하는 것                                                                         |
 
 ---
@@ -50,13 +50,13 @@ String: "인터스텔라는 2014년 영화로, 우주를 좋아하면 추천..."
 Movie(title="인터스텔라", year=2014, reason="...")               ← 프로그램이 쓰기 좋음
 ```
 
-AI의 답을 DB에 저장하거나, 다른 로직의 입력으로 쓰거나, 화면에 필드별로 뿌리려면 **객체**가 필요하다.
+AI의 답을 DB에 저장하거나, 다른 로직의 입력으로 쓰거나, 화면에 필드별로 뿌리려면 **객체**가 필요합니다.
 
 ---
 
 ## 2. 동작 원리
 
-AI는 결국 **텍스트만** 돌려준다. Spring AI가 중간에서 두 가지 일을 한다.
+AI는 결국 **텍스트만** 돌려줍니다. Spring AI가 중간에서 두 가지 일을 합니다.
 
 ```
 ① 요청할 때  : record를 보고 JSON 스키마를 만들어서
@@ -64,9 +64,9 @@ AI는 결국 **텍스트만** 돌려준다. Spring AI가 중간에서 두 가지
 ② 응답받을 때: AI가 준 JSON 텍스트를 record로 변환한다. (Jackson)
 ```
 
-- 2.0.2 소스(`ChatModelCallAdvisor`)를 보면 실제로 `userMessage.getText() + 줄바꿈 + outputFormat` 방식으로 지시를 붙인다.
-- 이 일을 담당하는 클래스가 **`BeanOutputConverter`**다.
-- 모델이 JSON을 ` ```json ... ``` ` 코드 블록으로 감싸서 주는 경우가 많은데, `MarkdownCodeBlockCleaner`가 자동으로 벗겨 준다.
+- 2.0.2 소스(`ChatModelCallAdvisor`)를 보면 실제로 `userMessage.getText() + 줄바꿈 + outputFormat` 방식으로 지시를 붙입니다.
+- 이 일을 담당하는 클래스가 **`BeanOutputConverter`**입니다.
+- 모델이 JSON을 ` ```json ... ``` ` 코드 블록으로 감싸서 주는 경우가 많은데, `MarkdownCodeBlockCleaner`가 자동으로 벗겨 줍니다.
 
 ### 제공되는 Converter (`org.springframework.ai.converter`)
 
@@ -76,7 +76,7 @@ AI는 결국 **텍스트만** 돌려준다. Spring AI가 중간에서 두 가지
 | `ListOutputConverter` | `List<String>` (쉼표로 구분된 목록) |
 | `MapOutputConverter` | `Map<String, Object>` |
 
-> `.entity(Movie.class)`를 쓰면 내부에서 `BeanOutputConverter`가 자동으로 쓰인다. 직접 만들 일은 거의 없다.
+> `.entity(Movie.class)`를 쓰면 내부에서 `BeanOutputConverter`가 자동으로 쓰입니다. 직접 만들 일은 거의 없습니다.
 
 ---
 
@@ -100,7 +100,7 @@ public Movie movie(@RequestParam String genre) {
 GET /structured/movie?genre=SF
 ```
 
-- 브라우저에 **JSON**으로 보인다. 컨트롤러가 record를 반환하니 스프링이 다시 JSON으로 바꿔 준 것이다.
+- 브라우저에 **JSON**으로 보입니다. 컨트롤러가 record를 반환하니 스프링이 다시 JSON으로 바꿔 준 것입니다.
 
 ---
 
@@ -110,9 +110,9 @@ GET /structured/movie?genre=SF
 .entity(new ParameterizedTypeReference<List<Movie>>() {})
 ```
 
-- `.entity(List.class)`는 안 된다. 자바 제네릭은 런타임에 타입 정보가 사라져서(type erasure) 무엇의 List인지 알 수 없다.
-- `ParameterizedTypeReference`는 익명 클래스를 이용해 `List<Movie>`라는 타입 정보를 런타임까지 보존한다.
-  (`RestTemplate`, `WebClient`에서 쓰던 것과 같은 클래스다: `org.springframework.core.ParameterizedTypeReference`)
+- `.entity(List.class)`는 안 됩니다. 자바 제네릭은 런타임에 타입 정보가 사라져서(type erasure) 무엇의 List인지 알 수 없습니다.
+- `ParameterizedTypeReference`는 익명 클래스를 이용해 `List<Movie>`라는 타입 정보를 런타임까지 보존합니다.
+  (`RestTemplate`, `WebClient`에서 쓰던 것과 같은 클래스입니다: `org.springframework.core.ParameterizedTypeReference`)
 
 ---
 
@@ -120,7 +120,7 @@ GET /structured/movie?genre=SF
 
 ### 5-1. 무엇을 만드나
 
-쇼핑몰 리뷰 한 줄을 받아서 **분석 결과를 객체로** 돌려주는 API를 만든다.
+쇼핑몰 리뷰 한 줄을 받아서 **분석 결과를 객체로** 돌려주는 API를 만듭니다.
 
 ```
 입력: "배송은 느렸지만 제품은 정말 좋아요"
@@ -137,24 +137,24 @@ GET /structured/movie?genre=SF
 }
 ```
 
-실습 1~2와 다른 점은 다음 세 가지다.
-1. **enum**: AI가 정해진 값 중 하나만 고르게 한다.
-2. **중첩 record**: record 안에 record 목록이 들어간다.
-3. **필드 설명**: `@JsonPropertyDescription`으로 각 필드의 의미를 AI에게 알려 준다.
+실습 1~2와 다른 점은 다음 세 가지입니다.
+1. **enum**: AI가 정해진 값 중 하나만 고르게 합니다.
+2. **중첩 record**: record 안에 record 목록이 들어갑니다.
+3. **필드 설명**: `@JsonPropertyDescription`으로 각 필드의 의미를 AI에게 알려 줍니다.
 
 ### 5-2. 왜 enum인가?
 
-결과를 `String sentiment`로 받으면 AI가 무엇을 줄지 알 수 없다.
+결과를 `String sentiment`로 받으면 AI가 무엇을 줄지 알 수 없습니다.
 
 ```
 "긍정", "positive", "Positive", "좋음", "대체로 긍정적", "MIXED" ...
 ```
 
-그러면 코드에서 `if (s.equals("긍정") || s.equals("positive") || ...)` 같은 처리를 끝없이 해야 한다.
-**enum으로 받으면** 다음과 같이 된다.
-- 스키마에 **허용 값 목록**이 들어가서 AI가 그중 하나를 고르게 된다.
-- 목록에 없는 값이 오면 변환 단계에서 **바로 에러**가 나서 잘못된 값이 로직까지 들어오지 않는다.
-- 코드에서 `switch`로 **빠짐없이** 처리할 수 있다.
+그러면 코드에서 `if (s.equals("긍정") || s.equals("positive") || ...)` 같은 처리를 끝없이 해야 합니다.
+**enum으로 받으면** 다음과 같이 됩니다.
+- 스키마에 **허용 값 목록**이 들어가서 AI가 그중 하나를 고르게 됩니다.
+- 목록에 없는 값이 오면 변환 단계에서 **바로 에러**가 나서 잘못된 값이 로직까지 들어오지 않습니다.
+- 코드에서 `switch`로 **빠짐없이** 처리할 수 있습니다.
 
 ### 5-3. 코드: 타입 정의
 
@@ -223,7 +223,7 @@ GET /structured/review?text=그냥 평범해요
 
 ### 5-5. 코드: 분석 결과를 로직에 쓰기
 
-분류 결과를 받는 이유는 **그 결과로 무언가를 하기 위해서**다. enum이라서 `switch`로 깔끔하게 분기할 수 있다.
+분류 결과를 받는 이유는 **그 결과로 무언가를 하기 위해서**입니다. enum이라서 `switch`로 깔끔하게 분기할 수 있습니다.
 
 ```java
 @GetMapping("/review/action")
@@ -250,12 +250,12 @@ private String negativeAspects(ReviewAnalysis result) {
 }
 ```
 
-- `switch`가 `Sentiment`의 모든 값을 다루지 않으면 **컴파일 에러**가 난다. 나중에 enum에 값을 추가해도 처리를 빠뜨리지 않는다.
-- AI는 **판단**만 하고, 그 판단으로 무엇을 할지는 **내 코드가 정한다.** 실무에서 AI를 쓰는 가장 흔한 패턴이다.
+- `switch`가 `Sentiment`의 모든 값을 다루지 않으면 **컴파일 에러**가 납니다. 나중에 enum에 값을 추가해도 처리를 빠뜨리지 않습니다.
+- AI는 **판단**만 하고, 그 판단으로 무엇을 할지는 **내 코드가 정합니다.** 실무에서 AI를 쓰는 가장 흔한 패턴입니다.
 
 ### 5-6. 내부 동작: AI에게 실제로 가는 지시문
 
-2.0.2의 `BeanOutputConverter`로 위 record의 형식 지시문을 직접 출력해 보면 이렇게 나온다. (실제 실행 결과에서 일부만 발췌)
+2.0.2의 `BeanOutputConverter`로 위 record의 형식 지시문을 직접 출력해 보면 이렇게 나옵니다. (실제 실행 결과에서 일부만 발췌)
 
 ```
 Your response should be in JSON format.
@@ -301,42 +301,42 @@ Here is the JSON Schema instance your output must adhere to:
 | `"required"` | record의 모든 필드 | 빠뜨리면 안 되는 필드 |
 | `"additionalProperties": false` | record 구조 | 정의되지 않은 필드를 추가하지 말라는 뜻 |
 
-> `@JsonPropertyDescription`이 없으면 AI는 필드 **이름**만 보고 의미를 짐작한다.
-> 그러면 `score`를 0~1이 아니라 1~5나 0~100으로 줄 수도 있다. 범위나 단위가 있는 필드에는 꼭 설명을 붙이자.
+> `@JsonPropertyDescription`이 없으면 AI는 필드 **이름**만 보고 의미를 짐작합니다.
+> 그러면 `score`를 0~1이 아니라 1~5나 0~100으로 줄 수도 있습니다. 범위나 단위가 있는 필드에는 꼭 설명을 붙입니다.
 
 ### 5-7. 변환이 실패하는 경우 (직접 확인함)
 
-같은 Converter에 일부러 잘못된 JSON을 넣어 봤다.
+같은 Converter에 일부러 잘못된 JSON을 넣어 봤습니다.
 
 | AI가 준 값 | 결과 |
 |---|---|
-| ` ```json {...} ``` ` (코드 블록으로 감쌈) | 성공. 코드 블록을 자동으로 벗겨 준다. |
+| ` ```json {...} ``` ` (코드 블록으로 감쌈) | 성공. 코드 블록을 자동으로 벗겨 줍니다. |
 | `"sentiment": "positive"` (소문자) | 실패, `InvalidFormatException` |
 | `"sentiment": "MIXED"` (목록에 없는 값) | 실패, `InvalidFormatException` |
 
-- enum은 **대소문자까지 정확히** 맞아야 한다.
-- 실패하면 컨트롤러에서 예외가 터진다. 작은 모델(Ollama)일수록 자주 일어난다.
-  → 실습 6의 `validateSchema()`를 쓰면 에러 내용을 AI에게 다시 알려 주고 재시도한다.
+- enum은 **대소문자까지 정확히** 맞아야 합니다.
+- 실패하면 컨트롤러에서 예외가 터집니다. 작은 모델(Ollama)일수록 자주 일어납니다.
+  → 실습 6의 `validateSchema()`를 쓰면 에러 내용을 AI에게 다시 알려 주고 재시도합니다.
 
 ### 5-8. 실험해 보기
 
-1. **세 종류의 리뷰 비교**: 긍정, 부정, 섞인 리뷰를 각각 보내고 `sentiment`와 `aspects`가 그럴듯한지 확인한다.
-2. **Gemini와 Ollama 비교**: 같은 리뷰를 `ollama`로도 보내 본다. 변환 에러가 나는지, `aspects`를 얼마나 잘 나누는지 비교한다.
-3. **설명 빼 보기**: `score`의 `@JsonPropertyDescription`을 지우고 여러 번 호출해서 값의 범위가 어떻게 바뀌는지 본다.
-4. **enum 값 늘려 보기**: `Sentiment`에 `MIXED`를 추가하고 섞인 리뷰를 보낸다. `switch`에서 컴파일 에러가 나는 것도 확인한다.
+1. **세 종류의 리뷰 비교**: 긍정, 부정, 섞인 리뷰를 각각 보내고 `sentiment`와 `aspects`가 그럴듯한지 확인합니다.
+2. **Gemini와 Ollama 비교**: 같은 리뷰를 `ollama`로도 보내 봅니다. 변환 에러가 나는지, `aspects`를 얼마나 잘 나누는지 비교합니다.
+3. **설명 빼 보기**: `score`의 `@JsonPropertyDescription`을 지우고 여러 번 호출해서 값의 범위가 어떻게 바뀌는지 봅니다.
+4. **enum 값 늘려 보기**: `Sentiment`에 `MIXED`를 추가하고 섞인 리뷰를 보냅니다. `switch`에서 컴파일 에러가 나는 것도 확인합니다.
 
 ### 5-9. 이 실습의 용어
 
 | 용어 | 설명 |
 |---|---|
 | **감정 분석** (Sentiment Analysis) | 글에 담긴 감정(긍정, 부정, 중립)을 판별하는 작업 |
-| **속성 기반 감정 분석** (Aspect-based) | 글 전체가 아니라 **항목별로**(배송, 가격, 품질) 감정을 나눠 판별하는 것. `aspects` 필드가 이것이다. |
+| **속성 기반 감정 분석** (Aspect-based) | 글 전체가 아니라 **항목별로**(배송, 가격, 품질) 감정을 나눠 판별하는 것. `aspects` 필드가 이것입니다. |
 | **중첩 record** | record의 필드 타입이 또 다른 record인 구조 (`ReviewAnalysis` 안의 `List<Aspect>`) |
-| **`@JsonPropertyDescription`** | Jackson 어노테이션. 필드 설명을 JSON 스키마의 `description`으로 넣어 준다. |
+| **`@JsonPropertyDescription`** | Jackson 어노테이션. 필드 설명을 JSON 스키마의 `description`으로 넣어 줍니다. |
 | **`$defs` / `$ref`** | JSON 스키마에서 타입을 한 번 정의(`$defs`)해 두고 다른 곳에서 참조(`$ref`)하는 문법 |
 | **`required`** | JSON 스키마에서 반드시 있어야 하는 필드 목록 |
 | **`additionalProperties: false`** | 스키마에 정의되지 않은 필드를 허용하지 않는다는 뜻 |
-| **switch 식** (Switch Expression) | `case X -> 값` 형태로 값을 돌려주는 switch (Java 14+). enum의 모든 값을 다루지 않으면 컴파일 에러가 난다. |
+| **switch 식** (Switch Expression) | `case X -> 값` 형태로 값을 돌려주는 switch (Java 14+). enum의 모든 값을 다루지 않으면 컴파일 에러가 납니다. |
 | **InvalidFormatException** | Jackson이 JSON 값을 자바 타입으로 바꾸지 못할 때 던지는 예외 (enum에 없는 문자열 등) |
 
 ---
@@ -348,8 +348,8 @@ BeanOutputConverter<Movie> converter = new BeanOutputConverter<>(Movie.class);
 log.info("format = {}", converter.getFormat());
 ```
 
-- "JSON으로만 답해, 스키마는 이거야…" 하는 긴 지시문이 찍힌다.
-- 이 지시문도 입력 토큰이다. basic 장에서 만든 Usage 로그로 `.content()`와 `.entity()`의 입력 토큰을 비교해 보자.
+- "JSON으로만 답해, 스키마는 이거야…" 하는 긴 지시문이 찍힙니다.
+- 이 지시문도 입력 토큰입니다. basic 장에서 만든 Usage 로그로 `.content()`와 `.entity()`의 입력 토큰을 비교해 봅니다.
 
 ---
 
@@ -366,13 +366,13 @@ Usage usage = res.response().getMetadata().getUsage();        // 토큰
 ```
 
 > 주의: 여기서 `ResponseEntity`는 Spring MVC의 것이 아니라
-> **`org.springframework.ai.chat.client.ResponseEntity`**다. import에 주의한다.
+> **`org.springframework.ai.chat.client.ResponseEntity`**입니다. import에 주의합니다.
 
 ---
 
 ## 8. 실습 6: 변환 실패 줄이기
 
-기본 방식은 "JSON으로 답해"라는 **프롬프트 지시**에만 의존한다. 모델이 말을 안 들으면 변환이 실패한다.
+기본 방식은 "JSON으로 답해"라는 **프롬프트 지시**에만 의존합니다. 모델이 말을 안 들으면 변환이 실패합니다.
 
 ```java
 // 스키마 검증 + 실패 시 에러 내용을 알려 주고 재시도 (기본 3번)
@@ -397,16 +397,16 @@ Usage usage = res.response().getMetadata().getUsage();        // 토큰
 
 | 증상                                       | 원인 / 해결                                                                                             |
 | ---------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `List.class`로 받았더니 `LinkedHashMap` 목록이 옴 | 제네릭 타입 정보가 사라졌다. → `ParameterizedTypeReference` 사용                                                  |
-| Ollama에서 변환 에러가 가끔 남                     | 작은 모델이 JSON 앞에 설명 문장을 붙이거나 필드를 빠뜨린다. → `validateSchema()`, 더 큰 모델, temperature 낮추기                  |
-| `ResponseEntity`에 `.entity()` 메서드가 없음    | Spring MVC의 `ResponseEntity`를 import 했다.                                                            |
-| 프롬프트에 JSON 예시를 넣었더니 템플릿 에러               | `{ }`를 템플릿 변수로 인식한다. ([[Spring AI 02 Prompt]] 참고) 형식 지시는 `.entity()`가 붙여 주므로 직접 JSON 예시를 넣을 필요가 없다. |
+| `List.class`로 받았더니 `LinkedHashMap` 목록이 옴 | 제네릭 타입 정보가 사라졌습니다. → `ParameterizedTypeReference` 사용                                                  |
+| Ollama에서 변환 에러가 가끔 남                     | 작은 모델이 JSON 앞에 설명 문장을 붙이거나 필드를 빠뜨립니다. → `validateSchema()`, 더 큰 모델, temperature 낮추기                  |
+| `ResponseEntity`에 `.entity()` 메서드가 없음    | Spring MVC의 `ResponseEntity`를 import 했습니다.                                                            |
+| 프롬프트에 JSON 예시를 넣었더니 템플릿 에러               | `{ }`를 템플릿 변수로 인식합니다. ([[Spring AI 02 Prompt]] 참고) 형식 지시는 `.entity()`가 붙여 주므로 직접 JSON 예시를 넣을 필요가 없습니다. |
 
 ---
 
 ## 10. 확인 문제
 
-1. `.entity()`를 쓰면 Spring AI가 요청과 응답에서 각각 무슨 일을 하나?
+1. `.entity()`를 쓰면 Spring AI가 요청과 응답에서 각각 무슨 일을 하나요?
 2. `.entity(List.class)` 대신 `ParameterizedTypeReference`를 써야 하는 이유는?
 3. 분류 작업에서 결과 타입을 `String` 대신 enum으로 두면 좋은 점은?
 4. `.entity()`와 `.responseEntity()`의 차이는?
@@ -415,11 +415,11 @@ Usage usage = res.response().getMetadata().getUsage();        // 토큰
 <details>
 <summary>정답 보기</summary>
 
-1. 요청할 때는 record로 JSON 스키마를 만들어 형식 지시를 user 메시지 끝에 붙이고, 응답받을 때는 JSON 텍스트를 record로 변환한다.
-2. 자바 제네릭은 런타임에 타입 정보가 사라지기 때문이다. `ParameterizedTypeReference`는 `List<Movie>`라는 정보를 보존한다.
-3. AI가 정해진 값 중 하나만 고르게 되고, 코드에서 오타나 예상 밖의 값을 처리할 필요가 없다.
-4. `.entity()`는 객체만 주고, `.responseEntity()`는 객체와 `ChatResponse`(메타데이터, 토큰)를 함께 준다.
-5. `validateSchema()`는 응답을 받은 뒤 검증하고 실패하면 재시도하는 방식이다. `useProviderStructuredOutput()`은 요청할 때 API 차원에서 형식을 강제하는 방식이다.
+1. 요청할 때는 record로 JSON 스키마를 만들어 형식 지시를 user 메시지 끝에 붙이고, 응답받을 때는 JSON 텍스트를 record로 변환합니다.
+2. 자바 제네릭은 런타임에 타입 정보가 사라지기 때문입니다. `ParameterizedTypeReference`는 `List<Movie>`라는 정보를 보존합니다.
+3. AI가 정해진 값 중 하나만 고르게 되고, 코드에서 오타나 예상 밖의 값을 처리할 필요가 없습니다.
+4. `.entity()`는 객체만 주고, `.responseEntity()`는 객체와 `ChatResponse`(메타데이터, 토큰)를 함께 줍니다.
+5. `validateSchema()`는 응답을 받은 뒤 검증하고 실패하면 재시도하는 방식입니다. `useProviderStructuredOutput()`은 요청할 때 API 차원에서 형식을 강제하는 방식입니다.
 
 </details>
 
@@ -437,7 +437,7 @@ Usage usage = res.response().getMetadata().getUsage();        // 토큰
 
 ## 12. 내가 부딪힌 것
 
-> 실습하면서 채운다.
+> 실습하면서 채웁니다.
 
 ---
 

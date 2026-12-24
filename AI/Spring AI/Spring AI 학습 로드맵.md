@@ -1,12 +1,12 @@
 # Spring AI 학습 로드맵
 
-> Spring AI를 장(주제)별로 하나씩 실습하면서 정리하는 학습 문서다.
-> 장마다 패키지를 하나씩 만들고(`com.brunosong.springai.<주제>`), 문서도 장마다 하나씩 만든다.
+> Spring AI를 장(주제)별로 하나씩 실습하면서 정리하는 학습 문서입니다.
+> 장마다 패키지를 하나씩 만들고(`com.brunosong.springai.<주제>`), 문서도 장마다 하나씩 만듭니다.
 
 - Spring Boot 4.1.2 / Spring AI 2.0.2 / Java 21 / Gradle
 - Gemini(`gemini-2.5-flash`, 무료 API) + Ollama(`gemma3`, 로컬)
-- 코드: https://github.com/brunosong/springai (`docs/` 폴더에 같은 내용의 문서가 있다)
-- 앱 코드는 `app/` 모듈에 있다 (`app/src/main/...`). 문서의 `src/main/...` 경로는 앞에 `app/`을 붙여 읽는다. 디지털 트윈은 `com.brunosong.springai.digitaltwin` 패키지(`/twin`)
+- 코드: https://github.com/brunosong/springai (`docs/` 폴더에 같은 내용의 문서가 있습니다)
+- 앱 코드는 `app/` 모듈에 있습니다 (`app/src/main/...`). 문서의 `src/main/...` 경로는 앞에 `app/`을 붙여 읽습니다. 디지털 트윈은 `com.brunosong.springai.digitaltwin` 패키지(`/twin`)
 - 기초가 흔들리면: [[Spring AI 기초 로드맵]] (LLM 원리 → Spring과 Java → Spring AI 다시 → 에이전트 바닥)
 
 ---
@@ -56,7 +56,7 @@
 
 ## 문서 골격
 
-모든 장이 같은 순서다.
+모든 장이 같은 순서입니다.
 
 ```
 이 장에서 배우는 것
@@ -69,6 +69,6 @@
 
 ## 진행 방식
 
-- 학습 단계에서는 헥사고날을 적용하지 않는다. 구조보다 Spring AI 자체를 익히는 게 목적이다.
-- 예제를 정리해서 올릴 때 헥사고날로 다시 만든다. ([[헥사고날 아키텍처]] 참고)
-- 인터넷 예제는 대부분 Spring AI 1.x 기준이다. 2.0과 다른 부분은 jar와 소스를 직접 확인하고 문서에 적는다.
+- 학습 단계에서는 헥사고날을 적용하지 않습니다. 구조보다 Spring AI 자체를 익히는 게 목적입니다.
+- 예제를 정리해서 올릴 때 헥사고날로 다시 만듭니다. ([[헥사고날 아키텍처]] 참고)
+- 인터넷 예제는 대부분 Spring AI 1.x 기준입니다. 2.0과 다른 부분은 jar와 소스를 직접 확인하고 문서에 적습니다.
